@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: premium_glasses_backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  error:
+    whitelabel:
+      enabled: false
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-expiration-seconds: ${JWT_ACCESS_EXPIRATION_SECONDS:900}
+
+app:
+  base-url: ${APP_BASE_URL}
+  mail:
+    from: ${APP_MAIL_FROM:${spring.mail.username}}
+  admin-bootstrap:
+    enabled: ${ADMIN_BOOTSTRAP_ENABLED:false}
+    email: ${ADMIN_BOOTSTRAP_EMAIL:admin@admin.com}
+    password: ${ADMIN_BOOTSTRAP_PASSWORD:}
